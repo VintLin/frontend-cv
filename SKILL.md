@@ -5,7 +5,7 @@ description: Create professional HTML/PDF resumes from any input format (md/pdf/
 
 # Frontend CV
 
-Generate professional, print-ready HTML resumes that export cleanly to PDF. Prefer the bundled renderer so the five built-in themes stay close to RenderCV's actual layout language.
+Generate professional, print-ready HTML resumes that export cleanly to PDF. Prefer the bundled renderer for consistent theme layouts.
 
 ## Core Principles
 
@@ -13,7 +13,7 @@ Generate professional, print-ready HTML resumes that export cleanly to PDF. Pref
 2. **Print-First Design** — Every style must look perfect in PDF export via browser print.
 3. **Structured Data** — Extract and normalize resume data into clean YAML format.
 4. **Visual Choice** — Show style previews, let users pick what resonates.
-5. **RenderCV Fidelity** — The five built-in themes should visibly map to RenderCV's `classic`, `moderncv`, `sb2nov`, `engineeringclassic`, and `engineeringresumes` styles.
+5. **Theme Fidelity** — The five built-in themes provide distinct professional styles: classic, modern, academic, and engineering-focused layouts.
 
 ## Design Aesthetics
 
@@ -55,7 +55,7 @@ The script handles:
 
 ### Step 1.2: AI-Assisted Structuring
 
-Read the extracted text and convert to YAML format. Use this structure (based on rendercv):
+Read the extracted text and convert to YAML format. Use this structure:
 
 ```yaml
 cv:
@@ -118,11 +118,11 @@ How do you want to choose your resume style?
 **If direct selection:** Show available themes and skip to Phase 3.
 
 Available themes:
-- **Classic** — RenderCV Classic, centered蓝色抬头，稳重通用
-- **ModernCV** — RenderCV ModernCV，左对齐抬头，左侧日期栏
-- **Sb2nov** — RenderCV Sb2nov，学术感 serif 排版
-- **Engineering Classic** — RenderCV Engineering Classic，浅蓝工程风
-- **Engineering Resumes** — RenderCV Engineering Resumes，黑白紧凑一页流
+- **Classic** — Centered header with blue accents, stable and versatile
+- **ModernCV** — Left-aligned header with side date column
+- **Sb2nov** — Academic serif typography style
+- **Engineering Classic** — Light blue engineering aesthetic
+- **Engineering Resumes** — Black and white compact single-page layout
 
 ### Step 2.2: Generate Style Previews
 
@@ -170,10 +170,10 @@ Supported renderer themes:
 - `engineeringresumes`
 
 **Before generating, read:**
-- [theme-presets.md](theme-presets.md) — Theme characteristics and when to use each
-- [html-template.md](html-template.md) — Shared HTML shell and section structure
+- [references/theme-presets.md](references/theme-presets.md) — Theme characteristics and when to use each
+- [references/html-template.md](references/html-template.md) — Shared HTML shell and section structure
 
-Use `print-styles.css` only as a fallback reference. The bundled renderer already inlines print-safe CSS.
+The bundled renderer already inlines print-safe CSS.
 
 **Key requirements:**
 - Single self-contained HTML file
@@ -216,8 +216,7 @@ Alternative: Provide Python script for automated PDF generation (requires weasyp
 
 | File | Purpose | When to Read |
 |------|---------|-------------|
-| [html-template.md](html-template.md) | Shared HTML shell and theme structure | Phase 3 (generation) |
-| [print-styles.css](print-styles.css) | Legacy fallback CSS reference only | Phase 3 (generation) |
-| [theme-presets.md](theme-presets.md) | Five RenderCV-based theme specs | Phase 2 (style selection) |
+| [references/html-template.md](references/html-template.md) | Shared HTML shell and theme structure | Phase 3 (generation) |
+| [references/theme-presets.md](references/theme-presets.md) | Five theme specifications | Phase 2 (style selection) |
 | [scripts/extract_resume.py](scripts/extract_resume.py) | Document extraction script | Phase 1 (extraction) |
 | [scripts/render_html.py](scripts/render_html.py) | Main renderer for all five themes | Phase 2-4 |
